@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iMessenger Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>iMessenger</h1>
+    <p class="subtitle">AI-Powered iMessage Auto-Reply</p>
+  </header>
+
+  <section id="stats" class="stats-bar">
+    <div class="stat">
+      <span class="stat-value" id="stat-total">0</span>
+      <span class="stat-label">Messages</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-replied">0</span>
+      <span class="stat-label">Replied</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-skipped">0</span>
+      <span class="stat-label">Skipped</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-avg">0</span>
+      <span class="stat-label">Avg Relevance</span>
+    </div>
+  </section>
+
+  <main class="columns">
+    <section class="feed">
+      <h2>Message Feed</h2>
+      <div id="messages" class="message-list">
+        <p class="empty-state">No messages yet. Waiting for incoming iMessages&hellip;</p>
+      </div>
+    </section>
+
+    <aside class="config-panel">
+      <h2>Settings</h2>
+      <label for="threshold">Relevance Threshold (0–10)</label>
+      <input type="range" id="threshold" min="0" max="10" step="1" value="5" />
+      <output id="threshold-value">5</output>
+
+      <label for="user-context">Your Profile Context</label>
+      <textarea id="user-context" rows="5" placeholder="Describe yourself so the AI knows when to reply&hellip;"></textarea>
+
+      <button id="save-config">Save Settings</button>
+      <span id="config-status"></span>
+
+      <hr />
+      <h3>Connection</h3>
+      <div class="status-row">
+        <span class="dot" id="sse-dot"></span>
+        <span id="sse-label">Connecting&hellip;</span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
